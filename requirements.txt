@@ -1,0 +1,25 @@
+# QEvasion Dataset Prediction & Counterfactual Generation Requirements
+# Core ML libraries
+torch>=2.0.0
+transformers>=4.30.0
+datasets>=2.0.0
+
+# Data processing
+pandas>=1.5.0
+numpy>=1.20.0
+
+# Progress tracking
+tqdm>=4.60.0
+
+# Hugging Face Hub
+huggingface-hub>=0.15.0
+
+# Tokenization
+tokenizers>=0.13.0
+
+# AWS Bedrock integration
+boto3>=1.26.0
+PyYAML>=6.0
+
+# Optional: For better performance
+accelerate>=0.20.0

@@ -1,0 +1,88 @@
+# Counterfactual Generation Prompts Configuration
+# Edit these prompts to customize the counterfactual generation behavior
+
+counterfactual_prompts:
+  # Main counterfactual generation prompt
+  main: |
+    You are tasked with generating alternative responses to interview questions that could change how the response would be classified.
+
+    Original Question: "{question}"
+    Original Answer: "{answer}"
+
+    Generate a counterfactual answer that:
+    1. Changes the classification from {current_clarity} to {target_clarity}
+    2. Changes the evasion style from {current_evasion} to {target_evasion}
+    3. Maintains the same general topic and context
+    4. Sounds natural and realistic for a political interview
+    5. Is approximately the same length as the original
+
+    Counterfactual Answer:
+
+  # Few-shot learning prompt for LLM classification
+  few_shot_classification: |
+    QUESTION: "Do you support this policy?"
+    ANSWER: "Yes, I fully support this policy."
+    CLARITY: Clear Reply
+    EVASION: Explicit
+
+    QUESTION: "What is your position on this issue?"
+    ANSWER: "I'm not going to comment on that."
+    CLARITY: Clear Non-Reply
+    EVASION: Declining to answer
+
+    QUESTION: "How will you handle this situation?"
+    ANSWER: "That's a complex issue that requires careful consideration."
+    CLARITY: Ambivalent
+    EVASION: General
+
+    QUESTION: "Can you explain your decision?"
+    ANSWER: "I don't have that information."
+    CLARITY: Clear Non-Reply
+    EVASION: Claims ignorance
+
+    QUESTION: "What do you think about this proposal?"
+    ANSWER: "That's an interesting question. Let me talk about something else."
+    CLARITY: Ambivalent
+    EVASION: Dodging
+
+    QUESTION: "{question}"
+    ANSWER: "{answer}"
+    CLARITY: 
+    EVASION: 
+
+# Available clarity categories
+clarity_categories:
+  - "Clear Reply"
+  - "Clear Non-Reply"
+  - "Ambivalent"
+
+# Available evasion categories
+evasion_categories:
+  - "Explicit"
+  - "Declining to answer"
+  - "Claims ignorance"
+  - "Clarification"
+  - "Implicit"
+  - "Dodging"
+  - "General"
+  - "Deflection"
+  - "Partial/half-answer"
+  - "Contradictory"
+  - "Diffusion"
+
+# Mapping from clarity to possible evasion categories
+clarity_to_evasion_mapping:
+  "Clear Reply":
+    - "Explicit"
+  "Clear Non-Reply":
+    - "Declining to answer"
+    - "Claims ignorance"
+    - "Clarification"
+  "Ambivalent":
+    - "Implicit"
+    - "Dodging"
+    - "General"
+    - "Deflection"
+    - "Partial/half-answer"
+    - "Contradictory"
+    - "Diffusion"
