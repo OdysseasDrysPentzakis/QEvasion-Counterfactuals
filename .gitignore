@@ -1,2 +1,3 @@
 /venv/
-aws_keys.yaml
+config/aws_keys.yaml
+roberta_model
